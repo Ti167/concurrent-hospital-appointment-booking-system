@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediCore — Hospital Appointment Center</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">✚</div><div><strong>MediCore</strong><small>Hospital Network</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-page="doctors">◉ <span>Find a Doctor</span></button>
+      <button class="nav" data-page="appointments">▣ <span>Appointments</span></button>
+      <button class="nav" data-page="booking">＋ <span>Book Appointment</span></button>
+      <button class="nav" data-page="patients">♡ <span>Patient Center</span></button>
+      <button class="nav" data-page="concurrency">⚡ <span>Concurrency Lab</span></button>
+    </nav>
+    <div class="sidebar-card">
+      <span class="pulse"></span>
+      <b>System Online</b>
+      <p>Real-time booking protection enabled.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><span class="eyebrow">MediCore Health Network</span><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="status">● Live</span><button class="avatar">TC</button></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <div><span class="tag">PATIENT CARE • 24/7</span><h2>Healthcare, without the waiting.</h2><p>Find specialists, reserve a time slot, and manage your appointments from one place.</p><div class="hero-actions"><button class="primary" onclick="showPage('booking')">Book an appointment →</button><button class="secondary" onclick="showPage('doctors')">Explore doctors</button></div></div>
+        <div class="hero-art"><div class="cross">✚</div><div class="orbit o1"></div><div class="orbit o2"></div></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><div><span class="eyebrow">QUICK ACCESS</span><h3>What do you need?</h3></div></div><div class="quick-grid">
+          <button onclick="showPage('booking')"><b>＋</b><span>Book a visit</span><small>Choose doctor & slot</small></button>
+          <button onclick="showPage('doctors')"><b>◉</b><span>Find specialist</span><small>Browse departments</small></button>
+          <button onclick="showPage('appointments')"><b>▣</b><span>My appointments</span><small>View & cancel</small></button>
+          <button onclick="showPage('patients')"><b>♡</b><span>Patient center</span><small>Profile & support</small></button>
+        </div></div>
+        <div class="card"><div class="card-head"><div><span class="eyebrow">TODAY</span><h3>Hospital snapshot</h3></div></div><div class="snapshot"><div><span>Emergency</span><b>24/7</b></div><div><span>Departments</span><b>18</b></div><div><span>Specialists</span><b>120+</b></div><div><span>Avg. wait</span><b>12 min</b></div></div><div class="notice">⚕ Emergency care is available around the clock. For emergencies, call your local emergency number.</div></div>
+      </div>
+    </section>
+
+    <section id="doctors" class="page"><div class="section-intro"><div><span class="eyebrow">SPECIALISTS</span><h2>Find your doctor</h2><p>Search by doctor, specialty, or department.</p></div><input id="doctorSearch" class="search" placeholder="⌕  Search doctors..." oninput="loadDoctors()"></div><div id="doctorGrid" class="doctor-grid"></div></section>
+
+    <section id="booking" class="page"><div class="section-intro"><div><span class="eyebrow">SECURE BOOKING</span><h2>Reserve an appointment</h2><p>Choose a doctor and an available time. The server protects each slot from double booking.</p></div></div>
+      <div class="booking-layout"><form id="bookingForm" class="card form-card"><label>Patient name<input name="patient_name" required placeholder="Enter full name"></label><label>Email<input type="email" name="patient_email" required placeholder="patient@example.com"></label><label>Doctor<select name="doctor_id" id="doctorSelect" required></select></label><label>Date<input type="date" name="appointment_date" required></label><label>Time slot<select name="slot" required><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option></select></label><button class="primary full">Confirm secure booking</button><div id="bookingMessage"></div></form>
+      <div class="card booking-info"><span class="eyebrow">HOW IT WORKS</span><div class="step"><b>01</b><div><strong>Choose a specialist</strong><p>Review expertise, department and consultation fee.</p></div></div><div class="step"><b>02</b><div><strong>Select a slot</strong><p>Availability is checked when the booking reaches the server.</p></div></div><div class="step"><b>03</b><div><strong>Receive confirmation</strong><p>A unique appointment ID is generated instantly.</p></div></div><div class="security">🔒 Concurrency-safe slot allocation</div></div></div>
+    </section>
+
+    <section id="appointments" class="page"><div class="section-intro"><div><span class="eyebrow">MY CARE</span><h2>Appointments</h2><p>Manage upcoming and past visits.</p></div><button class="primary" onclick="showPage('booking')">＋ New appointment</button></div><div id="appointmentList" class="appointment-list"></div></section>
+
+    <section id="patients" class="page"><div class="section-intro"><div><span class="eyebrow">PATIENT CENTER</span><h2>Care & support</h2><p>Everything around your hospital visit.</p></div></div><div class="patient-grid"><div class="card feature"><b>▣</b><h3>Medical records</h3><p>Keep reports, prescriptions and visit summaries organized.</p><button class="secondary">Coming soon</button></div><div class="card feature"><b>◷</b><h3>Billing & payments</h3><p>Review consultation charges and payment history.</p><button class="secondary">Coming soon</button></div><div class="card feature"><b>☎</b><h3>Patient support</h3><p>Connect with reception for appointment and hospital assistance.</p><button class="secondary">Contact support</button></div><div class="card feature"><b>⌖</b><h3>Departments</h3><p>Cardiology, neurology, pediatrics, orthopedics and more.</p><button class="secondary">View directory</button></div></div></section>
+
+    <section id="concurrency" class="page"><div class="section-intro"><div><span class="eyebrow">ENGINEERING DEMO</span><h2>Concurrency Lab</h2><p>Visualize how the booking system prevents race conditions.</p></div></div><div class="lab-grid"><div class="card"><span class="eyebrow">BOOKING LOCK</span><h3>One slot. Many requests.</h3><div class="race"><div>Patient A <span>→</span> 10:00 AM</div><div>Patient B <span>→</span> 10:00 AM</div><div>Patient C <span>→</span> 10:00 AM</div></div><button class="primary" onclick="simulateRace()">Run concurrency simulation</button><div id="raceResult" class="result"></div></div><div class="card"><span class="eyebrow">MODELS</span><div class="model"><b>Go</b><span>Goroutines + channels</span></div><div class="model"><b>Rust</b><span>Async/Tokio tasks</span></div><div class="model"><b>Erlang</b><span>Actor/message passing</span></div><div class="model"><b>Atomic</b><span>Lock-free counters</span></div><div class="notice">The web API uses a database uniqueness constraint as the final conflict guard. The companion source files contain language-specific concurrency demonstrations.</div></div></div></section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
